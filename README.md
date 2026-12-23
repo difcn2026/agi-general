@@ -87,6 +87,14 @@ The submitted six-environment logs use the same agent type; the other five
 environments are constant-`wait`/env-default baselines and do not contain a
 trained component.
 
+## Local validation
+
+Using only the released files, with `install_agent.py` applied to a local BALROG
+checkout, the official `eval.py` open-task subset produced **100/100 open
+episodes** (and a 3/3 smoke check). See `VALIDATION.md` for the exact command and
+scope. This is a local evaluator check, not official verification or leaderboard
+acceptance.
+
 ## Independence / provenance
 
 - `balrog_agent/*.py` adapts BALROG's MIT-licensed agent interface; see
