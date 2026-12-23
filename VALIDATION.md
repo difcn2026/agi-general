@@ -30,6 +30,30 @@ leaderboard acceptance. The BABYAI seeds are derived from process/time in
 BALROG, so exact per-episode results are not reproducible; the aggregate is the
 check here.
 
+## 500-episode open check
+
+- Same command with `eval.num_episodes.babyai=500`.
+- Result: **500/500 (100.00% +/- 0.00%)** on BabyAI open; average steps 36.014.
+- 500 CSV + 502 JSON logs; elapsed 1992.7 s.
+- This extends the 100-episode open check; it is still an open-only subset and
+  not the six-environment PR candidate.
+
+## PR 5-task BabyAI mix check
+
+- Tasks used in the PR #21 BabyAI logs (100 episodes per task, 500 total):
+  `BabyAI-MixedTrainLocal-v0/goto`, `open`, `pickup`,
+  `pick_up_seq_go_to`, `putnext`.
+- Command: `eval.num_episodes.babyai=100` with that five-task list.
+- Result: **98.00% +/- 0.63**, average steps 16.784, elapsed 950.9 s.
+  - per task: goto 100%, open 100%, pickup 90%, pick_up_seq_go_to 100%,
+    putnext 100%.
+- PR #21's recorded BabyAI logs: 98.4% +/- 0.56 (goto 98%, open 100%,
+  pickup 94%, pick_up_seq_go_to 100%, putnext 100%). The released files
+  reproduce the submitted BabyAI mix within sampling error (2-episode
+  difference), but not exactly; BALROG derives episode seeds from
+  process/time. This is not the six-environment candidate and is not an
+  official leaderboard result.
+
 The test used the public files in this repository, with no access to the
 original project paths (`D:\XDLSpro\projects\agi_general`) except to build this
 release stage before publication.
