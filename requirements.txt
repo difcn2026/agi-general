@@ -1,0 +1,9 @@
+# Runtime requirements for the AGI General agent in a BALROG environment.
+# BALROG itself pins its own dependencies; this file lists the extra packages
+# imported by the released agent support modules.
+torch
+numpy
+gymnasium
+Pillow
+# minigrid/BabyAI is provided by the BALROG install, or by the vendored fork
+# in agi_general/gi155/Minigrid-master used via sys.path by the agent modules.
