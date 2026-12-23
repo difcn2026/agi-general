@@ -57,3 +57,19 @@ check here.
 The test used the public files in this repository, with no access to the
 original project paths (`D:\XDLSpro\projects\agi_general`) except to build this
 release stage before publication.
+
+## Six-environment full candidate check
+
+- Using the released `balrog_agent/` and `agi_general/` from this repository, the
+  official local `eval.py` was run for all six environments in the PR #21
+  candidate (local BALROG test tree and environment dependencies).
+- BabyAI: **98.0% +/- 0.63** (500 episodes, 5 tasks x 100; see above).
+- Non-BabyAI (episodes): babaisai 0.0% (120), crafter 0.0% (10),
+  minihack 0.0% (40), nle 0.0% (5), textworld 0.0% (30). These five results
+  match the submitted PR logs exactly (all 0.0%); the released agent has no
+  trained non-BabyAI policy.
+- Total: 705 episodes. Equal-environment average: **16.33%**, versus the PR
+  #21 logs' 16.4%. The small difference is the BabyAI sampling difference
+  (98.0% vs 98.4%); the other five environments match exactly. This is a close
+  local reproduction of the six-environment candidate, not an exact rerun,
+  and not a leaderboard or verified result.
